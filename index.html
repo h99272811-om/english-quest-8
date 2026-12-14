@@ -159,6 +159,20 @@ body.in-model .hero{display:none!important}.paper-image{position:relative;contai
 /* Faithful paper mode: original paper image with calibrated controls. */
 .faithful93{position:relative;container-type:inline-size;width:100%;border:1px solid #d8e3ec;border-radius:5px;overflow:hidden;background:white}.faithful93>img{display:block;width:100%;height:auto}.faithful93 #paperFields{position:absolute;inset:0}.faithful93.expanded{min-width:720px}.paper-scroll{overflow-x:auto;overscroll-behavior-x:contain}.faithful93 .hit93{position:absolute;border:0;padding:0;margin:0;background:transparent;min-height:0;cursor:pointer;touch-action:manipulation;border-radius:3px}.hit93 .oval93{position:absolute;transform:translate(-50%,-50%);border:1px solid #176b70;border-radius:50%;background:#fff;pointer-events:none;box-sizing:border-box}.hit93.chosen93 .oval93{background:#174a70;border-color:#174a70}.hit93.good92 .oval93{background:#237c4c;border-color:#237c4c;box-shadow:0 0 0 1px white}.hit93.bad92 .oval93{background:#b83232;border-color:#b83232}.hit93:focus-visible{outline:2px solid #17689a}.faithful93 .field93{position:absolute;margin:0;min-height:0;border:1px solid #7e9caf;border-radius:2px;background:#ffffffed;color:#12334f;padding:0 2px;font: max(9px,2.35cqw) Arial,sans-serif;box-sizing:border-box;direction:ltr}.faithful93 select.field93{padding:0;text-align:center;font-weight:700;font-size:max(10px,2.6cqw);appearance:none}.faithful93 textarea.field93{resize:none;line-height:1.65;padding:3px 5px;background:#ffffffc9;overflow:auto}.faithful93 .field93.good92{border:2px solid #237c4c;background:#e8f7ec}.faithful93 .field93.bad92{border:2px solid #b83232;background:#fff0f0}.faithful93 .field93.partial92{border:2px solid #a97817;background:#fff7df}.paper93help{font-size:13px;color:#45617c;margin:5px 0 10px}.nav93group{display:flex;flex-wrap:wrap;gap:6px}.nav93item{display:flex;gap:2px}.nav93item button{min-width:36px;min-height:40px}.nav93item .flag93{min-width:32px;color:#87671f;padding:3px}.paper93status{font-size:13px;margin-top:5px;color:#45617c}.faithful93 .field93:focus{outline:2px solid #17689a;z-index:4}
 </style>
+<style>
+#getEQ{display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #d7ab4e;background:#ffda88;color:#102e49;font:800 17px/1.35 system-ui;width:100%;padding:6px 10px;border-radius:14px;cursor:pointer}
+#getEQ:hover{background:#ffe4a7}
+#offlineStatus{display:block;font:600 13px/1.5 system-ui;color:#304554}
+#eqDialog{width:min(92vw,390px);padding:20px;border:none;border-radius:18px;background:white;color:#102e49;text-align:right;line-height:1.6}
+#eqDialog::backdrop{background:#102e4999}
+#eqDialog h2{font-size:19px;margin:0}
+#eqDialog p{font-size:15px;margin:10px 0}
+#eqDialog progress{width:100%;accent-color:#176648}
+#eqDialog button{display:block;width:100%;min-height:46px;font:700 15px system-ui;padding:8px;margin-top:9px;border:0;border-radius:10px;background:#123c60;color:white;cursor:pointer}
+#eqDialog form button{background:#edf3f8;color:#102e49}
+#eqDialog button[hidden]{display:none}
+#eqDialog button:disabled{opacity:.6}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -196,7 +210,21 @@ body.in-model .hero{display:none!important}.paper-image{position:relative;contai
 </header>
 
 <main class="main container">
-  <div id="homeScreen"><section class="v9home"><header class="v9brand"><small>ENGLISH QUEST 8 · 2026/2027</small><h1>Smart Exam Simulator</h1><div class="v9arabicTitle" dir="rtl">محاكي الاختبارات الذكي</div><div>Semester One · <span id="offlineStatus" dir="rtl" role="status">جارٍ التجهيز…</span></div><small class="credit">Prepared by · T. Hamad Al-Rawahi</small></header><div class="v9stats"><span>5 Models</span><span>40 Marks</span><span>120 Min</span></div><div class="v9progress"><b>My progress / تقدمي</b><span id="overallStatus">0 / 35</span><progress id="homeProgress" max="35" value="0"></progress></div><h2 class="v9heading">Choose a model <small>اختر النموذج</small></h2><section class="models" id="models"></section><button id="continue9" class="btn btn-primary">Continue practice · استكمال التدريب</button><div class="v9links"><button id="clinic9">عيادة الأخطاء</button><button id="map9">خريطة التقدم</button></div><div class="v9links"><button id="backup9">حفظ نسخة احتياطية</button><button id="restore9">استعادة</button><input id="restoreFile9" type="file" accept="application/json" hidden></div></section></div><section id="review9" class="panel hidden"><button id="reviewBack9" class="btn btn-light">‹ Home / الرئيسية</button><div id="reviewContent9"></div></section>
+  <div id="homeScreen"><section class="v9home"><header class="v9brand"><small>ENGLISH QUEST 8 · 2026/2027</small><h1>Smart Exam Simulator</h1><div class="v9arabicTitle" dir="rtl">محاكي الاختبارات الذكي</div><div>Semester One</div><small class="credit">Prepared by · T. Hamad Al-Rawahi</small></header><button type="button" id="getEQ" dir="rtl" aria-haspopup="dialog">
+<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+<span>تحميل التطبيق والتسجيلات<span id="offlineStatus" role="status">جارٍ التجهيز…</span></span>
+</button>
+<dialog id="eqDialog" dir="rtl" aria-labelledby="eqTitle">
+<h2 id="eqTitle">تحميل التطبيق والتسجيلات</h2>
+<p id="eqCount" role="status">جارٍ التحقق من التسجيلات…</p>
+<progress max="10" value="0" id="eqBar" aria-label="التسجيلات المحفوظة"></progress>
+<p>اترك الصفحة مفتوحة مع الإنترنت حتى تظهر علامة الجاهزية. يمكنك بعدها تشغيل التسجيلات في وضع الطيران.</p>
+<button id="eqRetry" type="button">تحميل التسجيلات الناقصة</button>
+<button id="eqInstall" type="button">تثبيت التطبيق على الجهاز</button>
+<p id="eqHelp"></p>
+<form method="dialog"><button type="submit">إغلاق</button></form>
+</dialog>
+<div class="v9stats"><span>5 Models</span><span>40 Marks</span><span>120 Min</span></div><div class="v9progress"><b>My progress / تقدمي</b><span id="overallStatus">0 / 35</span><progress id="homeProgress" max="35" value="0"></progress></div><h2 class="v9heading">Choose a model <small>اختر النموذج</small></h2><section class="models" id="models"></section><button id="continue9" class="btn btn-primary">Continue practice · استكمال التدريب</button><div class="v9links"><button id="clinic9">عيادة الأخطاء</button><button id="map9">خريطة التقدم</button></div><div class="v9links"><button id="backup9">حفظ نسخة احتياطية</button><button id="restore9">استعادة</button><input id="restoreFile9" type="file" accept="application/json" hidden></div></section></div><section id="review9" class="panel hidden"><button id="reviewBack9" class="btn btn-light">‹ Home / الرئيسية</button><div id="reviewContent9"></div></section>
 <div id="modelScreen" class="hidden">
     <section class="panel" style="margin-bottom:16px">
       <div class="section-title" style="margin-bottom:0">
@@ -410,9 +438,40 @@ renderModels();setView('home');
 </script>
 <script>
 (()=>{
-const cacheName='eq8-v932-audio2',status=document.getElementById('offlineStatus');
+const cacheName='eq8-v932-audio3',status=document.getElementById('offlineStatus');
 const tracks={"./assets/106dbefe0dc5c760a42980eb.mp3": 3199197, "./assets/1d66f9cdecff916041aacc4a.mp3": 2585757, "./assets/2ded040950c2804ba1abeeea.mp3": 2879805, "./assets/362e415b30e3d154ff853de3.mp3": 2317917, "./assets/3783637f82fc66938d09a119.mp3": 3065853, "./assets/4c6ccd536e5d55888cba4928.mp3": 2619453, "./assets/66834b631fa2c68c051f0a81.mp3": 3175005, "./assets/9dbcb9c4e689a86633604c3a.mp3": 2466237, "./assets/c3ebd1cf5a151f6fc1322f8d.mp3": 2205885, "./assets/f92f976e3510962b11a0a2da.mp3": 2858205};
-const show=t=>status.textContent=t;
+const el=id=>document.getElementById(id),modal=el('eqDialog'),install=el('eqInstall'),retry=el('eqRetry'),help=el('eqHelp');
+let promptEQ,installedEQ=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function installState(){
+ install.hidden=!!installedEQ||!promptEQ;
+ help.textContent=installedEQ?'✓ التطبيق مثبّت على الجهاز':promptEQ?'':/iPhone|iPad|iPod/.test(navigator.userAgent)?'للتثبيت في Safari، اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية.':'للتثبيت، افتح الرابط في Chrome واختر من القائمة ⋮ إضافة إلى الشاشة الرئيسية ثم تثبيت التطبيق، إذا كان الخيار متاحًا.';
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEQ=e;installState()});
+window.addEventListener('appinstalled',()=>{installedEQ=true;promptEQ=null;installState()});
+install.onclick=async()=>{if(!promptEQ)return;const event=promptEQ;promptEQ=null;try{await event.prompt();await event.userChoice}catch{}installState()};
+el('getEQ').onclick=()=>{installState();modal.showModal()};
+const show=(t,n)=>{status.textContent=el('eqCount').textContent=t;
+ if(n!==undefined)el('eqBar').value=n;
+ retry.hidden=t.startsWith('✓')||t.startsWith('جار')||t.startsWith('التخزين');
+};
+const progress=n=>show('جارٍ تجهيز الاستماع · '+n+'/10 · '+n*10+'٪',n);
+show('جارٍ تجهيز الاستماع…',0);
+retry.onclick=async()=>{
+ retry.disabled=true;
+ try{
+ if(!navigator.onLine)return show('اتصل بالإنترنت ثم أعد المحاولة');
+ if(!registration?.active||registration.installing){await init();return}
+ show('جارٍ تحميل التسجيلات الناقصة…');
+ const channel=new MessageChannel();
+ const done=new Promise((resolve,reject)=>{
+ const timer=setTimeout(()=>reject(Error('timeout')),120000);
+ channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();e.data?resolve():reject(Error('download'))};
+ });
+ registration.active.postMessage({action:'repair-audio'},[channel.port2]);
+ await done;if(!await check())show('أعد فتح التطبيق مع الإنترنت');
+ }catch{show('تعذّر التحميل · أعد المحاولة')}finally{retry.disabled=false}
+};
+
 let activeURL,attempt=0,registration;
 async function localTrack(src){
  const cache=await caches.open(cacheName);
@@ -445,8 +504,8 @@ async function check(){
  let n=0;
  for(const src of Object.keys(tracks))if(await localTrack(src))n++;
  const installed=registration.active?.state==='activated' && await cache.match(new URL('./',document.baseURI).href);
- if(n===10&&installed){show('✓ جاهز دون إنترنت · 10/10');return true}
- show('جارٍ تجهيز الاستماع · '+n+'/10');
+ if(n===10&&installed){show('✓ جاهز دون إنترنت · 10/10',10);return true}
+ progress(n);
  return false
 }
 async function init(){
@@ -462,11 +521,11 @@ async function init(){
    else if(worker.state==='redundant')show('لم يكتمل التحميل · أعد فتح التطبيق مع الإنترنت');
   };
   worker.addEventListener('statechange',changed);await changed();
- }else if(!await check())show('أعد فتح التطبيق مع الإنترنت');
+ }else if(!await check())show('لم يكتمل التحميل · اضغط هنا');
  }catch{show('لم يكتمل التحميل · أعد فتح التطبيق مع الإنترنت')}
 }
 navigator.serviceWorker?.addEventListener('message',e=>{
- if(e.data?.cache===cacheName)show('جارٍ تجهيز الاستماع · '+e.data.count+'/10');
+ if(e.data?.cache===cacheName)progress(e.data.count);
 });
 window.addEventListener('online',init);
 init();
