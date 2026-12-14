@@ -173,7 +173,22 @@ body.in-model .hero{display:none!important}.paper-image{position:relative;contai
 #eqDialog button[hidden]{display:none}
 #eqDialog button:disabled{opacity:.6}
 </style>
-</head>
+<style>
+.eqDownloads{display:grid;grid-template-columns:minmax(0,1fr) minmax(82px,29%);gap:7px}
+.eqDownloads #getEQ{gap:6px;font-size:clamp(13px,3.7vw,17px);padding:6px 3px}
+.eqDownloads #offlineStatus{font-size:12px}
+#pdfOpen,.eqPaper{color:#922534;background:#fff8f6;border:1px solid #dcacac;border-radius:13px;display:flex;justify-content:center;align-items:center;gap:6px;cursor:pointer;font:750 15px/1.4 system-ui;text-decoration:none;min-height:48px}
+#pdfOpen{padding:3px;gap:2px;flex-direction:column;font-size:13px}
+#pdfOpen svg{width:21px;height:23px}
+#pdfOpen:hover,.eqPaper:hover{background:#ffe6e3}
+#pdfMenu{width:min(92vw,380px);padding:20px;border:0;border-radius:19px;text-align:center;color:#102e49}
+#pdfMenu::backdrop{background:#102e4999}
+#pdfMenu h2{font-size:20px;margin:0}#pdfMenu p{font-size:14px;margin:8px 0 14px}
+#pdfMenu a{margin:7px 0;padding:5px 14px;justify-content:space-between}
+#pdfMenu small{font-size:12px;font-weight:600}
+#pdfMenu button{width:100%;min-height:44px;background:#edf3f8;border:none;color:#102e49;border-radius:12px;font-weight:bold;cursor:pointer}
+#pdfCurrent{margin-bottom:10px;flex-wrap:wrap;padding:6px}
+</style></head>
 <body>
 <header class="hero">
   <div class="container hero-grid">
@@ -210,10 +225,12 @@ body.in-model .hero{display:none!important}.paper-image{position:relative;contai
 </header>
 
 <main class="main container">
-  <div id="homeScreen"><section class="v9home"><header class="v9brand"><small>ENGLISH QUEST 8 · 2026/2027</small><h1>Smart Exam Simulator</h1><div class="v9arabicTitle" dir="rtl">محاكي الاختبارات الذكي</div><div>Semester One</div><small class="credit">Prepared by · T. Hamad Al-Rawahi</small></header><button type="button" id="getEQ" dir="rtl" aria-haspopup="dialog">
+  <div id="homeScreen"><section class="v9home"><header class="v9brand"><small>ENGLISH QUEST 8 · 2026/2027</small><h1>Smart Exam Simulator</h1><div class="v9arabicTitle" dir="rtl">محاكي الاختبارات الذكي</div><div>Semester One</div><small class="credit">Prepared by · T. Hamad Al-Rawahi</small></header><div class="eqDownloads"><button type="button" id="getEQ" dir="rtl" aria-haspopup="dialog">
 <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
 <span>تحميل التطبيق والتسجيلات<span id="offlineStatus" role="status">جارٍ التجهيز…</span></span>
 </button>
+<button id="pdfOpen" type="button" aria-haspopup="dialog" aria-label="تنزيل الامتحان PDF" dir="rtl"><svg aria-hidden="true" width="27" height="30" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h10l7 7v18H4V2zM16 2v8h7M13 12v10m-4-4 4 4 4-4"/></svg>الامتحان PDF</button></div>
+<dialog id="pdfMenu" dir="rtl" aria-labelledby="pdfTitle"><h2 id="pdfTitle">تنزيل الامتحان PDF</h2><p>اختر النموذج للطباعة · ٧ صفحات A4 دون إجابات</p><a class="eqPaper" href="./pdf/English_Quest_8_Model_A.pdf" download="English_Quest_8_Model_A.pdf"><svg aria-hidden="true" width="27" height="30" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h10l7 7v18H4V2zM16 2v8h7M13 12v10m-4-4 4 4 4-4"/></svg><span>النموذج A</span><small dir="ltr">PDF · 1.38 MB</small></a><a class="eqPaper" href="./pdf/English_Quest_8_Model_B.pdf" download="English_Quest_8_Model_B.pdf"><svg aria-hidden="true" width="27" height="30" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h10l7 7v18H4V2zM16 2v8h7M13 12v10m-4-4 4 4 4-4"/></svg><span>النموذج B</span><small dir="ltr">PDF · 1.35 MB</small></a><a class="eqPaper" href="./pdf/English_Quest_8_Model_C.pdf" download="English_Quest_8_Model_C.pdf"><svg aria-hidden="true" width="27" height="30" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h10l7 7v18H4V2zM16 2v8h7M13 12v10m-4-4 4 4 4-4"/></svg><span>النموذج C</span><small dir="ltr">PDF · 1.38 MB</small></a><a class="eqPaper" href="./pdf/English_Quest_8_Model_D.pdf" download="English_Quest_8_Model_D.pdf"><svg aria-hidden="true" width="27" height="30" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h10l7 7v18H4V2zM16 2v8h7M13 12v10m-4-4 4 4 4-4"/></svg><span>النموذج D</span><small dir="ltr">PDF · 1.37 MB</small></a><a class="eqPaper" href="./pdf/English_Quest_8_Model_E.pdf" download="English_Quest_8_Model_E.pdf"><svg aria-hidden="true" width="27" height="30" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h10l7 7v18H4V2zM16 2v8h7M13 12v10m-4-4 4 4 4-4"/></svg><span>النموذج E</span><small dir="ltr">PDF · 1.38 MB</small></a><form method="dialog"><button>إغلاق</button></form></dialog>
 <dialog id="eqDialog" dir="rtl" aria-labelledby="eqTitle">
 <h2 id="eqTitle">تحميل التطبيق والتسجيلات</h2>
 <p id="eqCount" role="status">جارٍ التحقق من التسجيلات…</p>
@@ -237,7 +254,7 @@ body.in-model .hero{display:none!important}.paper-image{position:relative;contai
     </section>
 
 <section id="skillsScreen" class="panel skillDash91">
-<div class="dashTitle91"><div><h2 id="skillHeading">Choose your skill</h2><small dir="rtl">اختر المهارة</small></div><span id="dashCount91"></span></div>
+<a id="pdfCurrent" class="eqPaper" dir="rtl" download><svg aria-hidden="true" width="27" height="30" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h10l7 7v18H4V2zM16 2v8h7M13 12v10m-4-4 4 4 4-4"/></svg><span id="pdfText"></span></a><div class="dashTitle91"><div><h2 id="skillHeading">Choose your skill</h2><small dir="rtl">اختر المهارة</small></div><span id="dashCount91"></span></div>
 <div id="modelSummary"></div><div class="skill-nav" id="skillNav"></div>
 <div class="dashActions91"><button id="full91" class="btn btn-primary">Start full practice<small>تدريب كامل بالتتابع</small></button><button id="resume91" class="btn btn-light">Continue<small>استكمال التدريب</small></button></div>
 </section>
@@ -339,7 +356,8 @@ function setView(view){$('review9').classList.add('hidden');currentView=view;doc
 function openModel(idx){stopAudio();m=idx;paused=true;setView('model');updateModelPageTitle();renderSkillNav();renderSummary()}
 function openSkill(idx){stopAudio();s=idx;last9={m,s};save9();const c=current();paused=!!c.checked;setView('exam');renderAll(true)}
 function miniNav(){$('miniSkills').innerHTML=names.map((n,i)=>`<button class="mini-skill ${i===s?'active':''} ${ensure(m,i).checked?'done':''}" data-mini="${i}" title="${n}" aria-label="${n}">${icon91(groupIndex91(i))}<br>${['L1','L2','G&V','R1','R2','W1','W2'][i]}</button>`).join('');$('miniSkills').querySelectorAll('button').forEach(b=>b.onclick=()=>openSkill(+b.dataset.mini))}
-function updateModelPageTitle(){$('modelPageTitle').textContent=`Model ${modelLetters[m]} / النموذج ${modelLetters[m]}`;}
+$('pdfOpen').onclick=()=>$('pdfMenu').showModal();
+function updateModelPageTitle(){const file='English_Quest_8_Model_'+modelLetters[m]+'.pdf';$('pdfCurrent').href='./pdf/'+file;$('pdfCurrent').download=file;$('pdfText').textContent='تنزيل امتحان النموذج '+modelLetters[m]+' · PDF';$('modelPageTitle').textContent=`Model ${modelLetters[m]} / النموذج ${modelLetters[m]}`;}
 function renderModels(){ $('models').innerHTML=modelLetters.map((letter,idx)=>{const st=modelStats(idx);return `<button class="model-card" data-model="${idx}"><div class="top"><div class="model-letter">${letter}</div><div class="name">Model ${letter}</div></div><div class="model-meta">${st.checked}/7 · ${st.obj}/40</div></button>`}).join('')+'<button class="model-card" id="progressTile9"><div class="top"><div class="model-letter">↗</div><div class="name">My progress</div></div><div class="model-meta">مستواي</div></button>';document.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>openModel(+b.dataset.model));$('progressTile9').onclick=()=>review9('map');$('overallStatus').textContent=overallStats()+' / 35';$('homeProgress').value=overallStats();}
 const thumb91=[["./assets/dff63f63711a8cdf783a5815.jpg", "./assets/4d284a5080a89baa7ad75c09.jpg", "./assets/9ba9baa394ad4e5fa1f9130e.jpg", "./assets/c05307ca3c95c95278d7d388.jpg", "./assets/0634341589962f126989ccf4.jpg", "./assets/dd285e73571c33365f651179.jpg", "./assets/a8f354656874f6678c99d81b.jpg"], ["./assets/1a5444861f94361e8ceb6c9c.jpg", "./assets/aa77b840a1111888fc0ecaf2.jpg", "./assets/7ae4ec34bc43bb8cf835a03e.jpg", "./assets/c82958faa0e005c9ec25c036.jpg", "./assets/14589930a9fb46403941d92f.jpg", "./assets/7cae959ff7f70a9bfc3f2cab.jpg", "./assets/7daac24b597c796c70251726.jpg"], ["./assets/e628169fedb626bd65effea7.jpg", "./assets/b5db7fce483c66dce347c763.jpg", "./assets/16321d9c2c3c76c3ac66a382.jpg", "./assets/42fca70f74196c173f87468b.jpg", "./assets/4738ae97766ae916adf473ab.jpg", "./assets/9cb401e5a850f54d06d82ce5.jpg", "./assets/f4d8e5f0060402576d813a76.jpg"], ["./assets/a00258efbed3e62ca787453b.jpg", "./assets/d1587963aa8294ccbcc65f9c.jpg", "./assets/e974a85d2985f0dbe207ef3d.jpg", "./assets/fd79e90e72f1727437e3fdbb.jpg", "./assets/d30faf8b02a60027b06c0ff5.jpg", "./assets/bef8652a3ea219a2b9a44458.jpg", "./assets/94b8dce3c8baae669c00a63f.jpg"], ["./assets/4a06a29574ab140ff2c80e47.jpg", "./assets/5cc512d0ccc9d049ca0000c0.jpg", "./assets/611f90897f5e963f37a1c6bc.jpg", "./assets/c8e081c17812cb4f0f575806.jpg", "./assets/6261b47877bc22b6c2aca512.jpg", "./assets/c79d3789f81f891de2b5e2db.jpg", "./assets/7837ee71c26f1f154daa082a.jpg"]];
 const group91=[['Listening','الاستماع','#eaf2fa','#285c92',[0,1]],['Grammar & Vocabulary','القواعد والمفردات','#f0edf7','#6a548e',[2]],['Reading','القراءة','#e8f3ee','#30725b',[3,4]],['Writing','الكتابة','#f8f1e3','#8b652d',[5,6]]];
@@ -438,7 +456,7 @@ renderModels();setView('home');
 </script>
 <script>
 (()=>{
-const cacheName='eq8-v932-audio5',status=document.getElementById('offlineStatus');
+const cacheName='eq8-v932-audio6',status=document.getElementById('offlineStatus');
 const tracks={"./assets/106dbefe0dc5c760a42980eb.mp3": 3199197, "./assets/1d66f9cdecff916041aacc4a.mp3": 2585757, "./assets/2ded040950c2804ba1abeeea.mp3": 2879805, "./assets/362e415b30e3d154ff853de3.mp3": 2317917, "./assets/3783637f82fc66938d09a119.mp3": 3065853, "./assets/4c6ccd536e5d55888cba4928.mp3": 2619453, "./assets/66834b631fa2c68c051f0a81.mp3": 3175005, "./assets/9dbcb9c4e689a86633604c3a.mp3": 2466237, "./assets/c3ebd1cf5a151f6fc1322f8d.mp3": 2205885, "./assets/f92f976e3510962b11a0a2da.mp3": 2858205};
 const el=id=>document.getElementById(id),modal=el('eqDialog'),install=el('eqInstall'),retry=el('eqRetry'),help=el('eqHelp');
 let promptEQ,installedEQ=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -511,7 +529,7 @@ async function check(){
 async function init(){
  if(!('serviceWorker' in navigator)||!('caches' in window))return show('التخزين دون إنترنت غير متاح');
  try{
- registration=await navigator.serviceWorker.register('./offline5.js',{updateViaCache:'none'});
+ registration=await navigator.serviceWorker.register('./offline6.js',{updateViaCache:'none'});
  if(await check())return;
  let worker=registration.installing||registration.waiting;
  if(!worker&&navigator.onLine){await registration.update();worker=registration.installing||registration.waiting}
