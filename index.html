@@ -438,7 +438,7 @@ renderModels();setView('home');
 </script>
 <script>
 (()=>{
-const cacheName='eq8-v932-audio4',status=document.getElementById('offlineStatus');
+const cacheName='eq8-v932-audio5',status=document.getElementById('offlineStatus');
 const tracks={"./assets/106dbefe0dc5c760a42980eb.mp3": 3199197, "./assets/1d66f9cdecff916041aacc4a.mp3": 2585757, "./assets/2ded040950c2804ba1abeeea.mp3": 2879805, "./assets/362e415b30e3d154ff853de3.mp3": 2317917, "./assets/3783637f82fc66938d09a119.mp3": 3065853, "./assets/4c6ccd536e5d55888cba4928.mp3": 2619453, "./assets/66834b631fa2c68c051f0a81.mp3": 3175005, "./assets/9dbcb9c4e689a86633604c3a.mp3": 2466237, "./assets/c3ebd1cf5a151f6fc1322f8d.mp3": 2205885, "./assets/f92f976e3510962b11a0a2da.mp3": 2858205};
 const el=id=>document.getElementById(id),modal=el('eqDialog'),install=el('eqInstall'),retry=el('eqRetry'),help=el('eqHelp');
 let promptEQ,installedEQ=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -511,7 +511,7 @@ async function check(){
 async function init(){
  if(!('serviceWorker' in navigator)||!('caches' in window))return show('التخزين دون إنترنت غير متاح');
  try{
- registration=await navigator.serviceWorker.register('./sw.js?home=4',{updateViaCache:'none'});
+ registration=await navigator.serviceWorker.register('./offline5.js',{updateViaCache:'none'});
  if(await check())return;
  let worker=registration.installing||registration.waiting;
  if(!worker&&navigator.onLine){await registration.update();worker=registration.installing||registration.waiting}
@@ -522,7 +522,7 @@ async function init(){
   };
   worker.addEventListener('statechange',changed);await changed();
  }else if(!await check())show('لم يكتمل التحميل · اضغط هنا');
- }catch{show('لم يكتمل التحميل · أعد فتح التطبيق مع الإنترنت')}
+ }catch(err){show("تعذّر التحديث · "+err.name)}
 }
 navigator.serviceWorker?.addEventListener('message',e=>{
  if(e.data?.cache===cacheName)progress(e.data.count);
