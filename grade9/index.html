@@ -490,7 +490,7 @@ async function offlineCopy(){
  if(button.dataset.pending)return;
  button.dataset.pending='1';
  try{
- const read=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path);return r};
+ const read=async path=>{const r=(await window.caches?.open(cacheName).then(c=>c.match(path)).catch(()=>null))||await fetch(path);if(!r.ok)throw Error(path);return r};
  const [head,tail]=(await (await read('./offline-template.txt')).text()).split('__PAYLOAD__');
  if(!tail)throw Error();
  const files=[...data.flat().flatMap(d=>d.audio?[d.img,d.audio]:[d.img]),...Array.from(document.querySelectorAll('#pdfMenu .eqPaper'),a=>a.getAttribute('href'))];
@@ -585,7 +585,11 @@ async function init(){
  }catch(err){show("تعذّر التحديث · "+err.name)}
 }
 navigator.serviceWorker?.addEventListener('message',e=>{
- if(e.data?.cache===cacheName)progress(e.data.count);
+ if(e.data?.cache===cacheName){
+ if(e.data.failed)show('تعذّر تحميل '+e.data.failed+' · أعد المحاولة');
+ else if(e.data.done)show('جارٍ حفظ الملفات · '+e.data.done+' / '+e.data.total,e.data.count);
+ else progress(e.data.count);
+}
 });
 window.addEventListener('online',init);
 init();
