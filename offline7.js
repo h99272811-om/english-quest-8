@@ -28,7 +28,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  const home=await fetch(new URL('./papers.html',self.registration.scope).href,{cache:'reload'});
  if(!home.ok)throw Error('Update unavailable');
  const markup=await home.text();
- if(!markup.includes('const developed=sentences.filter'))throw Error('Waiting for updated page');
+ if(!markup.includes('const sahGrade=8'))throw Error('Waiting for updated page');
 
  const files=FILES.filter(p=>!tracks[p]&&p!=='./'&&p!=='./index.html');
  for(let i=0;i<files.length;i+=6)await Promise.all(files.slice(i,i+6).map(p=>storeOne(c,p,prior)));
