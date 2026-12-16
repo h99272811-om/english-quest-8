@@ -578,7 +578,7 @@ async function init(){
  if(worker){
   const changed=async()=>{
    if(worker.state==='activated'){if(!await check())show('أعد فتح التطبيق مع الإنترنت')}
-   else if(worker.state==='redundant')show('لم يكتمل التحميل · أعد فتح التطبيق مع الإنترنت');
+   else if(worker.state==='redundant'&&!status.textContent.includes('تعذّر تحميل'))show('لم يكتمل التحميل · أعد فتح التطبيق مع الإنترنت');
   };
   worker.addEventListener('statechange',changed);await changed();
  }else if(!await check())show('لم يكتمل التحميل · اضغط هنا');
